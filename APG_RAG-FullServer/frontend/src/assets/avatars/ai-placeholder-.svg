@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="AI Avatar">
+  <rect width="128" height="128" rx="64" fill="#dcfce7" />
+  <rect x="30" y="30" width="68" height="68" rx="16" fill="#10b981" />
+  <circle cx="52" cy="60" r="7" fill="#ffffff" />
+  <circle cx="76" cy="60" r="7" fill="#ffffff" />
+  <rect x="48" y="76" width="32" height="6" rx="3" fill="#ffffff" />
+</svg>

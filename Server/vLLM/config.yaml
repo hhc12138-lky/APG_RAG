@@ -1,0 +1,83 @@
+# vLLM服务公用配置文件
+# 各个启动脚本可以从此文件读取默认配置，并在脚本中覆盖特定参数
+
+# ============================================
+# 模型路径映射
+# ============================================
+model_paths:
+  # Qwen系列
+  qwen2.5-0.5b: "/root/mount/Models/Qwen/Qwen2.5-0.5B-Instruct"
+  qwen2.5-1.5b: "/root/mount/Models/Qwen/Qwen2.5-1.5B-Instruct"
+  qwen2.5-3b: "/root/mount/Models/Qwen/Qwen2.5-3B-Instruct"
+  qwen2.5-7b: "/root/mount/Models/Qwen/Qwen2.5-7B-Instruct"
+  qwen2.5-3b-plan-v1: "/root/mount/llama_factory_lab/APG_RAG_Train/planing_module/saves/Qwen2.5-3B-Instruct/output/train_plan-v1"
+  qwen2.5-3b-plan-v2: "/root/mount/llama_factory_lab/APG_RAG_Train/planing_module/saves/Qwen2.5-3B-Instruct/output/train_plan-v2"
+  qwen2.5-3b-reason-v1: "/root/mount/llama_factory_lab/APG_RAG_Train/reasoning_module/saves/Qwen2.5-3B-Instruct/output/train_reason_v1"
+  qwen2.5-3b-reason-v2: "/root/mount/llama_factory_lab/APG_RAG_Train/reasoning_module/saves/Qwen2.5-3B-Instruct/output/train_reason_v2"
+  qwen2.5-3b-reason-answer: "/root/mount/llama_factory_lab/APG_RAG_Train/reasoning_Answer_Conclude/reason_answer_train/saves/Qwen2.5-3B-Instruct/output/reason_answer_v1"
+  qwen2.5-3b-reason-conclude: "/root/mount/llama_factory_lab/APG_RAG_Train/reasoning_Answer_Conclude/reason_conclude_train/saves/Qwen2.5-3B-Instruct/output/reason_conclude_v1"
+  qwen2.5-3b-reason-answer-v2: "/root/mount/llama_factory_lab/APG_RAG_Train/reasoning_Answer_Conclude/reason_answer_train/saves/Qwen2.5-3B-Instruct/output/reason_answer_v2"
+  qwen2.5-3b-reason-conclude-v2: "/root/mount/llama_factory_lab/APG_RAG_Train/reasoning_Answer_Conclude/reason_conclude_train/saves/Qwen2.5-3B-Instruct/output/reason_conclude_v2"
+  qwen2.5-3b-refiner-14k: "/root/mount/llama_factory_lab/APG_RAG_Train/refine_module/saves/Qwen2.5-3B-Instruct/output/train_refiner-14k"
+  qwen2.5-3b-plan-enhanced: "/root/mount/llama_factory_lab/APG_RAG_Train/planing_module/saves/Qwen2.5-3B-Instruct/output/train_plan_enhanced"
+
+  qwen2.5-3b-reason-answer-grpo: "/root/mount/ReasoningRAG/GRPO/myGRPO_new/训练结果/nq+musique中等数据集-em/reason_answer_checkpoints/step_2400"  
+  qwen2.5-3b-reason-answer-sft: "/root/mount/llama_factory_lab/APG_RAG_Train/reasoning_module_sft_before_grpo/saves/Qwen2.5-3B-Instruct/output/train_answer_befor_grpo_hard"  
+  
+  qwen2.5-3b-reason-answer-grpo-exp01: "/root/mount/ReasoningRAG/GRPO/myGRPO_new/训练结果/nq+musique中等数据集-em/reason_answer_checkpoints/step_2400"
+  qwen2.5-3b-reason-answer-grpo-exp02: "/root/mount/ReasoningRAG/GRPO/myGRPO_new/训练结果/nq_musique_middle_shuffled-newinstruction-answerv1-postTrain/reason_answer_checkpoints/step_6000"  
+  qwen2.5-3b-reason-answer-grpo-exp03: "/root/mount/ReasoningRAG/GRPO/myGRPO_new/训练结果/nq_musique_middle_shuffled-newinstruction-v2-2/reason_answer_checkpoints/step_2000"  
+
+  # Llama系列
+  llama3-8b-instruct-refiner-14k: "/root/mount/llama_factory_lab/APG_RAG_Train/refine_module/saves/Llama-3-8B-Instruct/output/refiner-14k"
+  llama3-8b-instruct: "/root/mount/Models/Llama-3-8B-Instruct_ms"
+
+  llama2-7B: "/root/mount/Models/Llama-2-7b-hf"
+
+# ============================================
+# 服务器配置（默认值）
+# ============================================
+server:
+  host: "0.0.0.0"
+  port: none  # 可在启动脚本中覆盖
+  api_key: "sk-254368"
+
+# ============================================
+# GPU配置（默认值）
+# ============================================
+gpu_ids: [2]  # 可在启动脚本中覆盖
+
+# ============================================
+# vLLM引擎配置（默认值）
+# ============================================
+engine:
+  tensor_parallel_size: 1  # 可在启动脚本中覆盖
+  gpu_memory_utilization: 0.65
+  max_model_len: 16384  
+  trust_remote_code: true
+  enforce_eager: false
+  max_num_seqs: 10
+  max_num_batched_tokens: 40960
+
+# max_model_len = 0表示使用模型默认值  max_model_len必须小于max_num_batched_tokens
+# qwen2.5-3b 最多支持 32,768 tokens 的上下文窗口（~32K tokens）
+# llama3-8b-instruct-refiner-14k 最多支持 8192 tokens 的上下文窗口（~8K tokens）
+
+
+# qwen2.5-3b 配置
+  # tensor_parallel_size: 1  
+  # gpu_memory_utilization: 0.5
+  # max_model_len: 16384  
+  # trust_remote_code: true
+  # enforce_eager: false
+  # max_num_seqs: 8
+  # max_num_batched_tokens: 40960
+
+# llama3-8b-instruct-refiner-14k 配置
+  # tensor_parallel_size: 2  
+  # gpu_memory_utilization: 0.8
+  # max_model_len: 8192  
+  # trust_remote_code: true
+  # enforce_eager: false
+  # max_num_seqs: 8
+  # max_num_batched_tokens: 40960

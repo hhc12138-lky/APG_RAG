@@ -1,0 +1,15 @@
+section,key,value
+single,samples,30
+single,avg_end_to_end_sec,185.818
+single,avg_retrieval_sec,62.171
+single,avg_denoise_sec,55.426
+single,avg_apg_infer_sec,119.187
+concurrency_5,samples,50
+concurrency_5,avg_end_to_end_sec,231.542
+concurrency_5,throughput_req_per_sec,0.021
+concurrency_10,samples,50
+concurrency_10,avg_end_to_end_sec,521.72
+concurrency_10,throughput_req_per_sec,0.018
+concurrency_20,samples,26
+concurrency_20,avg_end_to_end_sec,611.589
+concurrency_20,throughput_req_per_sec,0.02

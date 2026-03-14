@@ -1,0 +1,6 @@
+<svg width="120" height="24" viewBox="0 0 120 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M12 2L20 7V17L12 22L4 17V7L12 2Z" fill="#1cb39b" opacity="0.2"/>
+  <path d="M12 2L20 7V17L12 22L4 17V7L12 2Z" stroke="#1cb39b" stroke-width="1.5"/>
+  <circle cx="12" cy="12" r="3" fill="#1cb39b" opacity="0.2" stroke="#1cb39b" stroke-width="1.5"/>
+  <text x="28" y="17" fill="#2f7f8f" font-size="16" font-weight="600"> APG-RAG</text>
+</svg> 
